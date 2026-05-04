@@ -58,7 +58,7 @@ def supervisor_langgraph(email: dict, state: EmailState,user_name : str,recipien
     
     # building conditional wortking with filtering now that it is not spam if spam then dustbin is the way 
     def post_filtering(state_update: EmailState):
-        email = state.current_email
+        email = state_update.current_email
         if email.get("classification") == "spam":
             return END
         else:

@@ -1,4 +1,4 @@
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from config import DEEPSEEK_API_KEY  # Import your API key from config
 from langchain_openai import ChatOpenAI
 from utils.logger import get_logger
@@ -55,12 +55,13 @@ def filter_email(email: dict) -> str:
     logger.debug("Raw model output: %s", classification_text)
     
     
-    # Check for 'needs review' first
-    if "'needs review'" in classification_text or "needs review" in classification_text:
-        return "needs_review"
+    classification_text = classification_text.lower()
+
+    if "spam" in classification_text:
+        return "spam"
     elif "urgent" in classification_text:
         return "urgent"
-    elif "spam" in classification_text:
-        return "spam"
+    elif "needs review" in classification_text or "manual review" in classification_text:
+        return "needs_review"
     else:
         return "informational"

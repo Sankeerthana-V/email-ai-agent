@@ -1,9 +1,15 @@
 [
     {
       "id": "1",
-      "from": "samplehello@gmail.com",
-      "subject": "Schedule",
-      "body": "Hi there, Thank you so much for completing the questionnaire about HELLO-AI.Please fill this cal.com link for scheduling a meeting.https://cal.com/HELLO-AI",
-      "timestamp": "2025-02-08T10:00:00"
+      "from": "test@gmail.com",
+      "subject": "test email with Attachment",
+      "body": "Hi, please summarize this email and the attached file.",
+      "timestamp": "2025-02-08T10:00:00",
+      "attachements": [
+        {
+          "filename": "sample_attachment.txt",
+          "temp_path": "sample_attachment.txt"
+        }
+      ]
     }
   ]

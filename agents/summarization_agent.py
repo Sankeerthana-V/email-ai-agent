@@ -1,4 +1,4 @@
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 from config import DEEPSEEK_API_KEY  # Import the key from your config
 from langchain_openai import ChatOpenAI
 from utils.formatter import clean_text
@@ -10,7 +10,7 @@ def summarize_email(email: dict) -> str:
     Uses an LLM to generate a concise summary of the email content.
     """
     prompt_template = PromptTemplate(
-        input_var=["content"],
+        input_variables=["content"],
         template="Summarize the following email content in 2 to 3 sentences: {content}"
     )
     
@@ -28,4 +28,34 @@ def summarize_email(email: dict) -> str:
     summary_text = summary.content if hasattr(summary, "content") else str(summary)
     
     
+    return clean_text(summary_text)
+
+def summarize_text(text):
+    prompt_template = PromptTemplate(
+        input_variables=["content"],
+        template="""
+Summarize the following email and attachment content clearly.
+Keep the summary professional and under 500 words.
+
+Content:
+{content}
+"""
+    )
+
+    prompt = prompt_template.format(content=text)
+
+    model = ChatOpenAI(
+        base_url="https://api.deepseek.com/v1",
+        model="deepseek-chat",
+        temperature=0.2,
+        openai_api_key=DEEPSEEK_API_KEY
+    )
+
+    summary = model.invoke(prompt)
+
+    if hasattr(summary, "content"):
+        summary_text = summary.content
+    else:
+        summary_text = str(summary)
+
     return clean_text(summary_text)

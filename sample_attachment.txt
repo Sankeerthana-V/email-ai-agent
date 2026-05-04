@@ -1,0 +1,1 @@
+this attachment contains project requirements. the email agent should summarize this attachment and create a PDF report
